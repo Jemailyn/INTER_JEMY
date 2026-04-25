@@ -1,6 +1,7 @@
 using crud;
 using MySql.Data.MySqlClient;
 using System.Data;
+using System.Windows.Forms;
 using System.Xml.Linq;
 
 namespace StudentGradingSystem
@@ -105,7 +106,7 @@ namespace StudentGradingSystem
                     double average = (prelim + midterm + final) / 3;
 
                     // insert query
-                    string query = "INSERT INTO students (name, course, prelim, midterm, final, average) " +
+                    string query = "INSERT INTO students (student_name, course, prelim, midterm, final, average) " +
                                    "VALUES(@name, @course, @prelim, @midterm, @final, @avg)";
 
                     MySql.Data.MySqlClient.MySqlCommand cmd =
@@ -142,18 +143,6 @@ namespace StudentGradingSystem
 
             }
         }
-        void ComputeAverage()
-        {
-            double p = 0, m = 0, f = 0;
-
-            double.TryParse(txtPrelim.Text, out p);
-            double.TryParse(txtMidterm.Text, out m);
-            double.TryParse(txtFinal.Text, out f);
-
-            double avg = (p + m + f) / 3;
-
-            txtAverage.Text = avg.ToString("0.00");
-        }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
@@ -174,7 +163,7 @@ namespace StudentGradingSystem
                     string remarks = (average >= 75) ? "Pass" : "Fail";
 
                     string query = "UPDATE students SET " +
-                                   "name=@name, course=@course, prelim=@prelim, midterm=@midterm, final=@final, average=@avg  " +
+                                   "student_name=@name, course=@course, prelim=@prelim, midterm=@midterm, final=@final, average=@avg  " +
                                    "WHERE id=@id";
 
                     MySqlCommand cmd = new MySqlCommand(query, db);
@@ -213,7 +202,7 @@ namespace StudentGradingSystem
         {
             if (dataGridView1.CurrentRow != null)
             {
-                
+
                 txtStudentName.Text = dataGridView1.CurrentRow.Cells[1].Value.ToString();
                 txtCourse.Text = dataGridView1.CurrentRow.Cells[2].Value.ToString();
                 txtPrelim.Text = dataGridView1.CurrentRow.Cells[3].Value.ToString();
